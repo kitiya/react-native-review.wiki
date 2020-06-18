@@ -4,7 +4,7 @@
 * [Section 3](https://github.com/kitiya/rn-magic-number/wiki/Udemy-Tutorial#section-3-debugging-react-native-apps): Debugging React Native Apps
 * [Section 4](https://github.com/kitiya/rn-magic-number/wiki/Udemy-Tutorial#section-4-components-styling-layouts---building-a-guess-a-number-app): Components, Styling, Layouts - Building a **Guess a Number App**
 * [Section 5](https://github.com/kitiya/rn-magic-number/wiki/Udemy-Tutorial#section-5-responsive--adaptive-user-interface-and-apps): Responsive & Adaptive User Interface and Apps
-* [Section 6](): Navigatoin with React Navigation - Building The **Tasty Recipes App**
+* [Section 6](https://github.com/kitiya/react-native-review/wiki/RN---The-Practical-Guide-2020#section-6-navigation-with-react-navigation): Navigatoin with React Navigation - Building The **Tasty Recipes App**
 
 # Section 1: Getting Started
 ### 7. Creating Our First React Native App
