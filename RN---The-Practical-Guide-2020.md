@@ -291,4 +291,140 @@ $ cd rn-testy-recipes
 $ npm start
 ```
 
+
 ## 108. Adding Screens
+#### Created 5 screens
+1. CategoriesScreen.js
+1. CategoryRecipesScreen.js
+1. RecipeDetailScreen.js
+1. FavoritesScreen.js
+1. FiltersScreen.js
+
+#### Basic Template
+```js
+import React from "react";
+import { View, Text, StyleSheet } from "react-native";
+
+const FavoritesScreen = (props) => {
+  return (
+    <View style={styles.screen}>
+      <Text>THE FAVORITES SCREEN...</Text>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+});
+
+export default FavoritesScreen;
+
+```
+
+## 109. Adding Fonts
+### Adding "fonts" file to our project
+* Create a "fonts" folder inside the "assets" folder
+* Copy `.ttf` file into the fonts folder
+   * `OpenSans-Bold.ttf`
+   * `OpenSans-Regular.ttf`
+
+### Code example in the `App.js` file
+``` js
+import React, { useState } from "react";
+import { Text, View } from "react-native";
+import * as Font from "expo-font";
+import { AppLoading } from "expo";
+
+const fetchFonts = () => {
+  return Font.loadAsync({
+    "open-sans": require("./assets/fonts/OpenSans-Regular.ttf"),
+    "open-sans-bold": require("./assets/fonts/OpenSans-Bold.ttf"),
+  });
+};
+
+export default function App() {
+  const [fontLoaded, setFontLoaded] = useState(false);
+
+  if (!fontLoaded) {
+    return (
+      <AppLoading
+        startAsync={fetchFonts}
+        onFinish={() => setFontLoaded(true)}
+      />
+    );
+  }
+
+  return (
+    <View>
+      <Text>Open up App.js to start working on your app!!!</Text>
+    </View>
+  );
+}
+```
+
+
+## Expo Font
+[expo-font](https://docs.expo.io/versions/latest/sdk/font/) allows loading fonts from the web and using them in React Native components.
+
+### Installation
+```
+$ expo install expo-font
+```
+We use `expo` instead of `npm` to guarantee that we're installing the right version of the package for our Expo version
+
+### `expo-font` API
+``` js
+import * as Font from 'expo-font';
+```
+
+#### [`loadAsync(object)`](https://docs.expo.io/versions/latest/sdk/font/#loadasyncobject)
+A highly efficient method for loading fonts from static or remote resources which can then be used with the platform's native text elements.
+
+##### Arguments of `loadAsync()` method
+* `{[fontFamily:string]: FontSource }` -- A map of fontFamilys to FontSource
+
+##### Example of `loadAsync()` method
+``` js
+await loadAsync({
+  // Load a font `Montserrat` from a static resource
+  Montserrat: require('./assets/fonts/Montserrat.ttf'),
+
+  // Any string can be used as the fontFamily name. Here we use an object to provide more control
+  'Montserrat-SemiBold': {
+    uri: require('./assets/fonts/Montserrat-SemiBold.ttf'),
+    fontDisplay: FontDisplay.FALLBACK,
+  },
+});
+
+// Use the font with the fontFamily property
+return <Text style={{ fontFamily: 'Montserrat' }} />;
+```
+
+##### Returns
+The `loadAsync()` method returns a promise that resolves when the font has loaded. Often you may want to wrap the method in a `try/catch/finally` to ensure the app continues if the font fails to load.
+
+
+#### `isLoaded` (another API)
+#### `isLoading` (another API)
+
+## `AppLoading` Component
+[`AppLoading`](https://docs.expo.io/versions/v37.0.0/sdk/app-loading/) is a React component that tells Expo to keep the app loading screen open if it is the first and only component rendered in your app. Unless `autoHideSplash` prop is set to `false`, the loading screen will disappear and your app will be visible when the component is removed.
+
+This is incredibly useful to let you download and cache fonts, logos, icon images, and other assets that you want to be sure the user has on their device for an optimal experience before rendering and they start using the app.
+
+### `AppLoading` API
+``` js
+import { AppLoading } from 'expo';
+```
+
+### `AppLoading` Props
+The following props are recommended, but optional for the sake of backwards compatibility.
+
+* `startAsync` (function) -- A `function` that returns a `Promise`, and the `Promise` should resolve when the app is done loading required data and assets.
+* `onError` (function) -- If `startAsync` throws an error, it is caught and passed into the function provided to `onError`.
+* `onFinish` (function) -- (Required if you provide `startAsync`). Called when `startAsync` resolves or rejects. This should be used to set state and unmount the `AppLoading` component.
+* `autoHideSplash` (boolean) -- Whether to hide the native splash screen as soon as you unmount the `AppLoading` component.
